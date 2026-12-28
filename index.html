@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nastezx Game Studios</title>
+<meta name="claude:search" content="Site da Nastezx Game Studios, em azul bem escuro, preto e branco, com ponteiro em pixel e animações. A abertura é um piso de pixels que revela a cidade do jogo. Conta a história do NewCode, um simulador 3D de dev freelancer, com prints, galeria e um blog com o primeiro post.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Orbitron:wght@800&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--navy:#050d33;--navy2:#0b1a5c;--black:#030409;--white:#fff;--blue:#2f55ff;--soft:#b9c6ff;--seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'%3E%3Cpath d='M2 2h4v2h2v2h2v2h2v2h2v2h2v2h2v2h2v4h-8v4h2v4h-6v-4h-2v-2h-4v2h-2z' fill='%23fff' stroke='%23030409' stroke-width='2'/%3E%3C/svg%3E") 2 2,auto;--mao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'%3E%3Cpath d='M10 2h4v10h4v2h4v2h4v2h2v8h-2v4h-14v-4h-2v-2h-2v-2h-2v-2h-2v-4h4v2h2z' fill='%232f55ff' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") 12 2,pointer}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;cursor:var(--seta)}
+a,button,[data-tip]{cursor:var(--mao)}
+body{margin:0;background:var(--black);color:var(--white);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans",Onest,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}p{margin:0 0 1em;max-width:66ch}a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
+.in{width:min(1240px,100%);margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.faixa-s{padding-block:clamp(64px,9vw,120px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;font:700 17px Onest,sans-serif;text-decoration:none;color:#fff;background:linear-gradient(#fff,#fff) 0 100%/100% 0 no-repeat var(--blue);transition:background-size .22s steps(5),color .12s .06s}
+.btn:hover{background-size:100% 100%;color:var(--black)}
+.btn.alt{background:linear-gradient(var(--blue),var(--blue)) 0 100%/100% 0 no-repeat #fff;color:var(--black)}.btn.alt:hover{background-size:100% 100%;color:#fff}
+.falta{border:2px dashed #6f88ff;padding:12px 16px;color:var(--soft);font-size:16px;max-width:66ch}
+[hidden]{display:none!important}
+/* entrada em blocos, só quando há script */
+.js .rv{clip-path:inset(0 0 100% 0);translate:0 28px;transition:clip-path .7s steps(9),translate .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*90ms)}
+.js .rv.on{clip-path:inset(0);translate:0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{clip-path:none;translate:0 0}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--black)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.logo{display:inline-flex;align-items:center;gap:10px;font:800 20px Orbitron,sans-serif;letter-spacing:.06em;text-decoration:none}.logo i{font-style:normal;color:#86cdf5}
+.logo:hover img{animation:treme .3s steps(3) 2}@keyframes treme{33%{translate:-3px 2px}66%{translate:3px -2px}}
+nav{display:flex;gap:clamp(0px,1.6vw,18px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;font-weight:500;background:linear-gradient(var(--blue),var(--blue)) 0 88%/0 4px no-repeat;transition:background-size .25s steps(6)}
+nav a:hover{background-size:100% 4px}
+#prog{position:absolute;inset:auto 0 0;height:3px;background:var(--blue);transform-origin:0 0;transform:scaleX(0)}
+@media(max-width:560px){.logo span{display:none}nav a{font-size:15px}}
+</style>
+<header><div class="in">
+  <a class="logo" href="#inicio" aria-label="Nastezx, início"><img src="img/logo.png" width="40" height="40" alt=""><span>NASTE<i>ZX</i></span></a>
+  <nav aria-label="Principal"><a href="#jogos">Jogos</a><a href="#historia">História</a><a href="#blog">Blog</a><a href="#contato">Contato</a></nav>
+</div><div id="prog"></div></header>
+
+<main id="home">
+<style>
+.hero{position:relative;height:min(860px,calc(100svh - 64px));min-height:540px;background:var(--navy);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 24s ease-in-out infinite alternate}@keyframes zoom{to{scale:1.14}}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hero .txt{position:absolute;inset:auto 0 0;padding-block:110px 40px;background:linear-gradient(transparent,var(--black) 62%);pointer-events:none}
+.hero .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+.hero h1{font-size:clamp(28px,3.6vw,44px);max-width:22ch}
+.hero .bs{display:flex;flex-wrap:wrap;gap:12px;pointer-events:auto}
+</style>
+<section class="hero" id="inicio">
+  <img src="img/g_rua_noite.jpg" width="1280" height="720" alt="">
+  <canvas id="piso" role="img" aria-label="Nastezx escrito num piso de pixels, com a cidade do NewCode por trás"></canvas>
+  <div class="txt"><div class="in">
+    <h1>A gente é a Nastezx, e o nosso primeiro jogo é o NewCode</h1>
+    <div class="bs"><a class="btn" href="#historia">Conhecer a história</a><a class="btn alt" href="#post-newcode">Ler o primeiro post</a></div>
+  </div></div>
+</section>
+
+<style>
+.faixa{background:#fff;color:var(--black);overflow:hidden;white-space:nowrap;padding:18px 0}
+.faixa div{display:inline-flex;animation:anda 40s linear infinite}.faixa:hover div{animation-play-state:paused}
+.faixa span{display:inline-flex;align-items:center;font:700 clamp(28px,4vw,46px)/1 "Pixelify Sans",sans-serif}
+.faixa span::after{content:"";width:.36em;height:.36em;background:var(--blue);margin-inline:.7em;animation:gira 3s steps(4) infinite}@keyframes gira{to{rotate:90deg}}
+@keyframes anda{to{transform:translateX(-50%)}}
+</style>
+<div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
+
+<style>
+.jogo{margin-top:36px;background:var(--navy2)}
+.jogo .im{overflow:hidden}.jogo img{display:block;width:100%;height:auto;transition:scale .8s cubic-bezier(.2,.8,.2,1)}.jogo:hover img{scale:1.04}
+.info{color:var(--soft)}
+.jogo .t{padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px clamp(24px,5vw,72px);align-items:start}
+.jogo .btn{justify-self:start}.jogo h3{font-size:clamp(36px,5vw,60px)}.jogo p{margin:0}
+@media(max-width:760px){.jogo .t{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="jogos" class="faixa-s"><div class="in">
+  <h2 class="rv">Nossos jogos</h2>
+  <div class="jogo rv">
+    <div class="im"><img src="img/rua.jpg" width="1600" height="735" alt="Capa do NewCode: dev de óculos com café e notebook numa rua à noite" data-tip="NewCode: da dívida ao topo"></div>
+    <div class="t">
+      <h3>NewCode</h3>
+      <p>Um simulador de dev freelancer. Você chega em Mirante do Sol sem computador e com uma dívida. Dali até abrir a própria agência, é com você.</p>
+      <p class="info">Beta 0.5.1 para Windows, em 3D, um jogador</p>
+      <a class="btn" href="#post-newcode">Saber tudo do NewCode</a>
+    </div>
+  </div>
+  <p class="falta" style="margin-top:20px">Falta: link pra baixar o jogo.</p>
+</div></section>
+
+<style>
+#historia{position:relative;background:var(--navy)}
+.palco{position:sticky;top:64px;height:calc(100svh - 64px);overflow:hidden}
+.palco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 100%);transition:clip-path .7s steps(12),scale 6s linear}
+.palco img.v{clip-path:inset(0)}.palco img.at{scale:1.08}
+.palco::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,var(--black) 96%);pointer-events:none}
+.leg{position:absolute;z-index:2;inset:auto 0 0;padding-bottom:clamp(28px,6vh,64px)}
+.leg h2{font-size:clamp(38px,6.4vw,84px)}.leg p{font-size:clamp(17px,1.7vw,21px);max-width:46ch;margin:14px 0 24px;min-height:4.8em}
+.pts{display:flex;gap:8px}.pts i{flex:0 1 64px;height:8px;background:#ffffff55}.pts i.v{background:#fff}
+.passo{height:90svh}.passo:last-child{height:60svh}
+</style>
+<section id="historia" aria-label="A história do NewCode">
+  <div class="palco">
+    <img src="img/g_ab_capital.jpg" width="1280" height="720" alt="A capital"><img src="img/g_ab_contas.jpg" width="1280" height="720" alt="As contas"><img src="img/g_ab_sala.jpg" width="1280" height="720" alt="Tudo à venda"><img src="img/g_aereo.jpg" width="1280" height="720" alt="Mirante do Sol"><img src="img/g_casa.jpg" width="1280" height="720" alt="A casa do morro"><img src="img/g_quarto.jpg" width="1280" height="720" alt="O recomeço">
+    <div class="leg"><div class="in"><h2 id="ht">A capital</h2><p id="hp">Milhões de janelas acesas de madrugada, e uma delas é a sua. Você vive de fazer sites: de dia, de noite e no domingo.</p><div class="pts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  </div>
+  <div id="passos" aria-hidden="true"><div class="passo"></div><div class="passo"></div><div class="passo"></div><div class="passo"></div><div class="passo"></div><div class="passo"></div></div>
+</section>
+
+<style>
+.lados{display:flex;height:min(620px,80svh);margin-top:36px;gap:4px}
+.lado{position:relative;flex:1;overflow:hidden;transition:flex .5s cubic-bezier(.2,.8,.2,1);border:0;padding:0;color:#fff;text-align:left;font:inherit;background:var(--black)}
+.lado.v{flex:2.4}
+.lado img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lado>span{position:absolute;inset:auto 0 0;padding:120px clamp(16px,3vw,40px) clamp(20px,3vw,36px);background:linear-gradient(transparent,var(--black) 75%)}
+.lado b{display:block;font:700 clamp(26px,3.6vw,48px)/1.05 "Pixelify Sans",sans-serif}
+.lado em{display:grid;grid-template-rows:0fr;font-style:normal;transition:grid-template-rows .4s}.lado em>span{overflow:hidden;max-width:48ch}.lado.v em{grid-template-rows:1fr}
+@media(max-width:700px){.lados{flex-direction:column;height:640px}.lado>span{padding-top:70px}}
+</style>
+<section class="faixa-s" style="background:var(--black)"><div class="in">
+  <h2 class="rv">De que lado você fica?</h2>
+  <div class="lados rv">
+    <button class="lado v" aria-expanded="true"><img src="img/g_rua_manha.jpg" alt="Rua principal de Mirante do Sol de manhã" loading="lazy" data-tip="Lado do bem"><span><b>Dev do bem</b><em><span>A Prof. Bia, da Escola Code, te acompanha a cada capítulo. Você estuda, faz prova, sobe de nível, abre a agência e contrata a equipe.</span></em></span></button>
+    <button class="lado" aria-expanded="false"><img src="img/g_bar_fora.jpg" alt="Bar do Zé à noite" loading="lazy" data-tip="Lado do mal"><span><b>Dev do mal</b><em><span>O Corvo te chama pro Submundo. Tem dinheiro na primeira noite, mas a suspeita sobe e a delegada Rocha já ouviu falar de você.</span></em></span></button>
+  </div>
+</div></section>
+
+<style>
+#fazer{background:var(--navy)}
+.seis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;margin-top:40px}
+.seis .im{overflow:hidden;aspect-ratio:16/10;background:var(--navy2)}.seis img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .5s steps(8)}
+.seis div:hover>.im img{scale:1.1}.seis h3{font-size:27px;margin:18px 0 8px}.seis p{margin:0;color:#e3e8ff}
+@media(max-width:900px){.seis{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.seis{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="fazer" class="faixa-s"><div class="in">
+  <h2 class="rv">O que dá pra fazer no NewCode</h2>
+  <div class="seis"><div class="rv" style="--d:0"><div class="im"><img src="img/g_caminho.jpg" width="836" height="540" loading="lazy" alt="Faça sites jogando" data-tip="Puzzle do mapa"></div><h3>Faça sites jogando</h3><p>Cada bloco da página é um puzzle. No mapa, você gira as ruas até o cliente chegar na loja.</p></div><div class="rv" style="--d:1"><div class="im"><img src="img/g_rua_manha.jpg" width="1280" height="720" loading="lazy" alt="Venda de porta em porta" data-tip="Mercadinho da Neide e Escola Code"></div><h3>Venda de porta em porta</h3><p>São 12 comércios na rua principal, e cada dono tem sua personalidade.</p></div><div class="rv" style="--d:2"><div class="im"><img src="img/g_ui_visual.jpg" width="1280" height="720" loading="lazy" alt="Crie o seu dev" data-tip="Tela de criar personagem"></div><h3>Crie o seu dev</h3><p>Rosto, cabelo, roupa e acessórios, com 21 controles só pra acertar a cara.</p></div><div class="rv" style="--d:0"><div class="im"><img src="img/g_quadra.jpg" width="1280" height="720" loading="lazy" alt="Jogue na quadra" data-tip="Quadra do Bairro"></div><h3>Jogue na quadra</h3><p>Desafio de arremesso com o Dudu ou 2 contra 2 até 7 pontos.</p></div><div class="rv" style="--d:1"><div class="im"><img src="img/g_bar.jpg" width="1280" height="720" loading="lazy" alt="Relaxe no Bar do Zé" data-tip="Bar do Zé, por dentro"></div><h3>Relaxe no Bar do Zé</h3><p>Sinuca no salão, jukebox tocando e uma partida de dardos.</p></div><div class="rv" style="--d:2"><div class="im"><img src="img/g_ui_mesa.jpg" width="1280" height="720" loading="lazy" alt="Use o DevOS" data-tip="Área de trabalho do DevOS"></div><h3>Use o DevOS</h3><p>Um sistema inteiro dentro do jogo: janelas, e-mail, navegador e vagas.</p></div></div>
+</div></section>
+
+<style>
+#galeria{background:var(--black);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:end;gap:20px}.set{display:flex;gap:8px}.set button{width:52px;padding:0}
+.car{display:flex;gap:16px;margin-top:36px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(16px,calc((100vw - 900px)/2))}
+.car figure{flex:0 0 min(900px,86vw);margin:0;scroll-snap-align:center;opacity:.35;scale:.94;transition:opacity .4s,scale .4s}.car figure.v{opacity:1;scale:1}
+.car img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover}
+figcaption{font-size:16px;color:var(--soft);margin-top:10px}
+</style>
+<section id="galeria" class="faixa-s"><div class="in top"><h2>Passeie por Mirante do Sol</h2><div class="set"><button class="btn" id="ant" aria-label="Imagem anterior">←</button><button class="btn" id="prox" aria-label="Próxima imagem">→</button></div></div>
+  <div class="car" id="car" tabindex="0" aria-label="Galeria de prints do jogo"><figure><img src="img/g_rua_noite.jpg" width="1280" height="720" loading="lazy" alt="Rua principal, 21h30" data-tip="Rua principal, 21h30"><figcaption>Rua principal, 21h30</figcaption></figure><figure><img src="img/g_lago.jpg" width="1280" height="720" loading="lazy" alt="Quiosque da Beira-Lago" data-tip="Quiosque da Beira-Lago"><figcaption>Quiosque da Beira-Lago</figcaption></figure><figure><img src="img/g_flores.jpg" width="1280" height="720" loading="lazy" alt="Rua das Flores" data-tip="Rua das Flores"><figcaption>Rua das Flores</figcaption></figure><figure><img src="img/g_bar_fora.jpg" width="1280" height="720" loading="lazy" alt="Bar do Zé à noite" data-tip="Bar do Zé à noite"><figcaption>Bar do Zé à noite</figcaption></figure><figure><img src="img/g_mirante.jpg" width="1280" height="720" loading="lazy" alt="Avenida do Mirante" data-tip="Avenida do Mirante"><figcaption>Avenida do Mirante</figcaption></figure><figure><img src="img/g_fios.jpg" width="1280" height="720" loading="lazy" alt="Puzzle de login" data-tip="Puzzle de login"><figcaption>Puzzle de login</figcaption></figure><figure><img src="img/g_quadra.jpg" width="1280" height="720" loading="lazy" alt="Quadra do Bairro" data-tip="Quadra do Bairro"><figcaption>Quadra do Bairro</figcaption></figure></div>
+</section>
+
+<style>
+#blog{background:var(--navy)}
+.dest{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px;text-decoration:none;align-items:center}
+.dest .im{overflow:hidden}.dest img{display:block;width:100%;height:auto;transition:scale .6s}.dest:hover img{scale:1.05}
+.dest h3{font-size:clamp(28px,3.6vw,44px);margin:10px 0 16px}.dest small,.meta{font-size:16px;color:var(--soft)}.dest b{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:760px){.dest{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="blog" class="faixa-s"><div class="in">
+  <h2 class="rv">Blog</h2>
+  <a class="dest rv" href="#post-newcode" data-tip="Abrir o post">
+    <div class="im"><img src="img/quarto.jpg" width="1600" height="735" loading="lazy" alt="Dev de moletom com café e notebook no quarto"></div>
+    <div><small>26 de dezembro de 2026</small><h3>NewCode: de uma passagem de ônibus ao topo da sua agência</h3>
+    <p>O primeiro jogo da Nastezx é sobre ser dev freelancer: catar latinha pra comprar o notebook, bater de porta em porta e escolher de que lado ficar.</p><b>Ler o post</b></div>
+  </a>
+</div></section>
+
+<style>
+#contato{background:#fff;color:var(--black)}
+#contato .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 64px;align-items:end}
+#contato .falta{color:var(--navy2);border-color:var(--blue);margin:0}#contato p{margin:16px 0 0}
+</style>
+<section id="contato" class="faixa-s"><div class="in">
+  <div><h2>Fala com a gente</h2><p>Jogou e achou um bug, tem uma ideia ou quer fazer algo junto? Manda mensagem.</p></div>
+  <p class="falta">Falta: e-mail, WhatsApp e redes sociais.</p>
+</div></section>
+</main>
+
+<style>
+.capa{background:var(--navy);padding-block:clamp(48px,8vw,104px) clamp(36px,5vw,64px)}
+.capa h1{font-size:clamp(34px,5.6vw,68px);max-width:19ch;margin:20px 0}
+.volta{display:inline-flex;align-items:center;min-height:44px}
+.corpo{padding-block:clamp(40px,6vw,80px) 96px}
+.corpo .col{max-width:720px;margin-inline:auto;font-size:18px}
+.corpo h2{font-size:clamp(27px,3.4vw,36px);margin:1.6em 0 .6em}
+.corpo .btn{margin-top:24px}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:36px auto}.par figure{margin:0!important}
+@media(max-width:600px){.par{grid-template-columns:minmax(0,1fr)}}
+.corpo figure{margin:36px 0}.corpo figure img{display:block;width:100%;height:auto}
+.corpo video{display:block;width:100%;height:auto}
+.largo{width:min(1040px,100%);margin-inline:auto}
+figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+.dois{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-block:56px}
+.dois img{display:block;width:100%;height:auto}.dois h2{margin-top:0}
+.niv{display:grid;gap:12px;margin:24px 0}.niv div{display:grid;grid-template-columns:7.2em minmax(0,1fr) 5.4em;gap:12px;align-items:center;font-size:16px}
+.niv i{display:block;height:22px;background:var(--blue)}.niv div:last-child i{background:#fff}.niv b{text-align:right}
+.tec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px 24px;padding:0;list-style:none}
+.tec b{display:inline-block;min-width:3.4em;text-align:center;background:#fff;color:var(--black);padding:2px 8px;margin-right:10px;font-size:15px}
+.dois{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.dois img{width:auto;max-height:min(640px,calc(100svh - 150px));margin-inline:auto}
+@media(max-width:560px){.dois{grid-template-columns:minmax(0,1fr)}.dois img{max-height:58svh}}
+</style>
+<article id="post" hidden>
+  <div class="capa"><div class="in">
+    <a class="volta" href="#blog">Voltar pro blog</a>
+    <h1>NewCode: de uma passagem de ônibus ao topo da sua agência</h1>
+    <div class="meta">26 de dezembro de 2026, por Nastezx Game Studios</div>
+  </div></div>
+  <div class="corpo in">
+    <div class="col">
+      <p>Oi, a gente é a Nastezx Game Studios, e este é o primeiro post do site. Nada mais justo que ele seja sobre o nosso primeiro jogo por aqui: o <strong>NewCode</strong>.</p>
+      <h2>A história</h2>
+      <p>Você morava na capital e vivia de fazer sites. Trabalhava de dia, de noite e no domingo. Só que o aluguel subia todo ano: uma conta atrasava pra pagar a outra, e os juros fizeram o resto.</p>
+    </div>
+    <div class="par largo"><figure><img src="img/g_ab_capital.jpg" width="1280" height="720" loading="lazy" alt="A capital, onde tudo começa" data-tip="A capital, onde tudo começa"><figcaption>A capital, onde tudo começa</figcaption></figure><figure><img src="img/g_ab_contas.jpg" width="1280" height="720" loading="lazy" alt="As contas em cima da mesa" data-tip="As contas em cima da mesa"><figcaption>As contas em cima da mesa</figcaption></figure></div>
+    <div class="col">
+      <p>Então você vendeu tudo. A TV, a estante, a cadeira, o monitor e, por último, o notebook. Sobraram R$ 25 no bolso, R$ 400 de dívida e uma mochila.</p>
+      <p>Foi aí que apareceu Mirante do Sol, uma cidade pequena onde o aluguel cabia no bolso. No ônibus, o motorista dá os primeiros conselhos: trabalho gasta energia, de barriga vazia ninguém rende, e sem computador o jeito é fazer bico.</p>
+    </div>
+    <div class="par largo"><figure><img src="img/g_aereo.jpg" width="1280" height="720" loading="lazy" alt="Mirante do Sol vista de cima" data-tip="Mirante do Sol vista de cima"><figcaption>Mirante do Sol vista de cima</figcaption></figure><figure><img src="img/g_casa.jpg" width="1280" height="720" loading="lazy" alt="A casa no alto do morro" data-tip="A casa no alto do morro"><figcaption>A casa no alto do morro</figcaption></figure></div>
+    <div class="col">
+      <p>Quem você vai encontrar por lá: a <strong>Prof. Bia</strong>, da Escola Code, que conta cada capítulo de quem segue a carreira; o <strong>Corvo</strong>, que tem sempre uma proposta fácil demais; e o <strong>Zé</strong>, do bar, que te dá uma câmera e pede fotos do bairro.</p>
+      <h2>Primeiro, o notebook</h2>
+      <p>O usado da Byte Center custa R$ 450. Até lá, dá pra carregar caixa no Mercadinho, juntar latinha e garrafa pra reciclagem e pegar bico com os donos dos comércios.</p>
+      <p>Isso também serve pra eles te conhecerem. Ninguém compra site de um estranho: cada dono tem uma barra de confiança, e só depois de um tempo dá pra chegar e oferecer.</p>
+      <h2>Fazer site é jogar</h2>
+      <p>Fechou negócio? Você arrasta os blocos que o cliente pediu pra página, e cada bloco é um puzzle. O cabeçalho é de encaixe, o login é de ligar fios, o mapa é de girar ruas até o cliente chegar na loja.</p>
+      <p>Testar é uma caça aos bugs: eles andam pela tela e você clica antes do tempo acabar. Os que escapam vão junto na entrega.</p>
+      </div><div class="par largo"><figure><img src="img/g_caminho.jpg" width="836" height="540" loading="lazy" alt="Puzzle do mapa: gire as ruas" data-tip="Puzzle do mapa: gire as ruas"><figcaption>Puzzle do mapa: gire as ruas</figcaption></figure><figure><img src="img/g_fios.jpg" width="836" height="540" loading="lazy" alt="Puzzle do login: ligue os fios" data-tip="Puzzle do login: ligue os fios"><figcaption>Puzzle do login: ligue os fios</figcaption></figure></div><div class="col">
+      <h2>Estudar muda o preço</h2>
+      <p>São quatro trilhas (Front-end, Back-end, DevOps e Designer) e uma prova pra subir de nível. O máximo que um site paga em cada um:</p>
+      <div class="niv" id="niv"></div>
+    </div>
+    <div class="col">
+        <h2>Dev do bem ou dev do mal</h2>
+        <p>Com o primeiro computador vem a pergunta. O <strong>dev do bem</strong> estuda, entrega e sobe na carreira até abrir a agência, contratar equipe e alugar escritório.</p>
+        <p>O <strong>dev do mal</strong> entra no Submundo e vê dinheiro já na primeira noite. Só que a suspeita sobe junto, e a polícia aparece.</p>
+        <p>Dá pra trocar de lado quando quiser. Cada um guarda o próprio progresso.</p>
+      </div><div class="par largo"><figure><img src="img/g_rua_manha.jpg" width="1280" height="720" loading="lazy" alt="A rua principal, de manhã" data-tip="A rua principal, de manhã"><figcaption>A rua principal, de manhã</figcaption></figure><figure><img src="img/g_bar_fora.jpg" width="1280" height="720" loading="lazy" alt="O Bar do Zé, à noite" data-tip="O Bar do Zé, à noite"><figcaption>O Bar do Zé, à noite</figcaption></figure></div>
+    <div class="col">
+      <h2>E tem um bairro inteiro em volta</h2>
+      <p>Você entra nos lugares andando, sem tela de carregamento. Dá pra jogar basquete 2 contra 2 na quadra, dar grau de moto, mandar ollie de skate, jogar dardos no Bar do Zé ou subir até o mirante. E às vezes a rua inventa coisa: um cachorro pode te seguir ou te morder.</p>
+    </div>
+    <div class="par largo"><figure><img src="img/g_quadra.jpg" width="1280" height="720" loading="lazy" alt="Quadra do Bairro" data-tip="Quadra do Bairro"><figcaption>Quadra do Bairro</figcaption></figure><figure><img src="img/g_bar.jpg" width="1280" height="720" loading="lazy" alt="Dentro do Bar do Zé" data-tip="Dentro do Bar do Zé"><figcaption>Dentro do Bar do Zé</figcaption></figure><figure><img src="img/g_lago.jpg" width="1280" height="720" loading="lazy" alt="Quiosque da Beira-Lago" data-tip="Quiosque da Beira-Lago"><figcaption>Quiosque da Beira-Lago</figcaption></figure><figure><img src="img/g_flores.jpg" width="1280" height="720" loading="lazy" alt="Rua das Flores" data-tip="Rua das Flores"><figcaption>Rua das Flores</figcaption></figure></div>
+    <div class="col">
+      <h2>Controles</h2>
+      <ul class="tec" id="tec"></ul>
+      <h2>Como ele é feito</h2>
+      <p>O NewCode roda na Godot 4.8, com visual low-poly de desenho animado. Boa parte do que aparece na tela, como cabelos, roupas, vidro e interface, é gerada por código.</p>
+      <p>Também usamos trabalho de gente generosa: natureza do Quaternius, móveis e carros do KayKit (Kay Lousberg), texturas de terreno da Yoge e sons do Freesound.</p>
+      <p>E quando você abre o jogo, a primeira coisa que aparece é a nossa intro:</p>
+      <figure><video src="img/intro.mp4" poster="img/intro.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="Intro da Nastezx Game Studios"></video></figure>
+      <h2>Em que pé está</h2>
+      <p>O jogo está na beta 0.5.1, para Windows, e segue mudando: nesta semana entraram a concessionária Roda Livre e uma abertura melhorada. As próximas novidades aparecem aqui no blog.</p>
+      <p class="falta">Falta: link pra baixar a beta.</p>
+      <a class="btn" href="#contato">Falar com a gente</a>
+    </div>
+  </div>
+</article>
+
+<style>
+footer{background:var(--black);padding-block:36px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+</style>
+<footer><div class="in"><a class="logo" href="#inicio" aria-label="Nastezx, início"><img src="img/logo.png" width="40" height="40" alt=""><span>NASTE<i>ZX</i></span></a><span>© 2026 Nastezx Game Studios</span></div></footer>
+
+
+<style>
+#dica{position:fixed;z-index:60;left:0;top:0;pointer-events:none;background:#fff;color:var(--black);font-weight:700;font-size:15px;padding:6px 12px;white-space:nowrap;box-shadow:4px 4px 0 var(--blue);clip-path:inset(0 100% 0 0);transition:clip-path .22s steps(6)}
+#dica.v{clip-path:inset(0 -6px -6px 0)}
+.px{position:fixed;z-index:59;width:8px;height:8px;left:0;top:0;pointer-events:none;opacity:0}
+#troca{position:fixed;inset:0;z-index:70;pointer-events:none;width:100%;height:100%}
+</style>
+<div id="dica" aria-hidden="true"></div><canvas id="troca" aria-hidden="true"></canvas>
+<script>
+{
+const $=i=>document.getElementById(i),$$=q=>[...document.querySelectorAll(q)];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
+$('faixa').innerHTML=Array(6).fill('<span>Nastezx</span><span>NewCode</span><span>Mirante do Sol</span><span>Beta 0.5.1</span>').join('');
+$('niv').innerHTML=[['Iniciante',110],['Aprendiz',360],['Júnior',680],['Pleno',1680],['Sênior',4680],['Especialista',6550]].map(([n,v])=>`<div><span>${n}</span><i style="width:${v/65.5}%"></i><b>R$ ${v.toLocaleString('pt-BR')}</b></div>`).join('');
+$('tec').innerHTML=[['WASD','andar'],['Shift','correr'],['Espaço','pular'],['E','interagir'],['V','trocar a câmera'],['Tab','mochila'],['T','celular'],['C','tirar foto'],['H','escolher o lado']].map(([k,t])=>`<li><b>${k}</b>${t}</li>`).join('');
+
+// ---- piso de pixels: onde o ponteiro passa, a cidade aparece por trás
+const L={N:'10001110011010110011100011000110001',A:'01110100011000111111100011000110001',S:'01111100001000001110000010000111110',T:'11111001000010000100001000010000100',O:'01110100011000110001100011000101110',L:'10000100001000010000100001000011111',E:'11111100001000011110100001000011111',Z:'11111000010001000100010001000011111',X:'10001100010101000100010101000110001'};
+const cv=$('piso'),c=cv.getContext('2d'),tons=['#050d33','#07123f','#0a184f','#0e2068','#142b88'];
+let W=0,H=0,s=20,cols=0,rows=0,calor,letra,ondas=[],visivel=true,agora=0,prox=.8;
+function medir(){
+  const r=cv.getBoundingClientRect();if(!r.width)return;
+  const d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+  const t='NASTEZX',larg=t.length*6-1;s=Math.min(W/(larg+(W<720?4:9)),H*.5/9);
+  cols=Math.ceil(W/s);rows=Math.ceil(H/s);calor=new Float32Array(cols*rows);letra=new Uint8Array(cols*rows);
+  const x0=Math.round((W/s-larg)/2),y0=Math.max(1,Math.round(rows*.37-3.5));
+  [...t].forEach((k,i)=>{for(let j=0;j<35;j++)if(L[k][j]==='1'){const x=x0+i*6+j%5,y=y0+(j/5|0);if(x>=0&&x<cols&&y<rows)letra[y*cols+x]=1}});
+  for(let i=0;i<letra.length;i++)if(letra[i]===1)for(const a of [-1,0,1])for(const b of [-1,0,1]){const j=i+a*cols+b;if(letra[j]===0)letra[j]=2}   // moldura escura, para o nome continuar legível
+  pinta(agora);
+}
+function pinta(t){
+  c.fillStyle='#030409';c.fillRect(0,0,W,H);
+  const g=Math.max(1,s*.08);ondas=ondas.filter(o=>t-o.t<2.4);
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    const i=y*cols+x;
+    for(const o of ondas)if(Math.abs(Math.hypot(x-o.x,y-o.y)-(t-o.t)*20)<1.6)calor[i]=Math.max(calor[i],1-(t-o.t)/2.6);
+    const q=calor[i];calor[i]=q*.965;
+    if(!letra[i]&&q>.22){c.clearRect(x*s,y*s,s+.5,s+.5);continue}
+    let f;
+    if(letra[i]===1)f=q>.5?'#8ea4ff':'#fff';
+    else if(letra[i])f='#0a184f';
+    else if(q>.1)f='#2f55ff';
+    else{const v=Math.sin(x*.31+t*.7)+Math.sin(y*.43-t*.5)+Math.sin((x+y)*.19+t*.4);f=tons[Math.max(0,Math.min(4,Math.floor((v+3)/6*5)))]}
+    c.fillStyle=f;c.fillRect(x*s+g/2,y*s+g/2,s-g,s-g);
+  }
+}
+const cel=e=>{const r=cv.getBoundingClientRect();return[Math.floor((e.clientX-r.left)/s),Math.floor((e.clientY-r.top)/s)]};
+cv.addEventListener('pointermove',e=>{
+  if(calmo)return;const[x,y]=cel(e);
+  for(let a=-3;a<4;a++)for(let b=-3;b<4;b++){const X=x+a,Y=y+b,d=Math.hypot(a,b);if(d<3.4&&X>=0&&Y>=0&&X<cols&&Y<rows){const i=Y*cols+X;calor[i]=Math.max(calor[i],1.1-d*.14)}}
+});
+cv.addEventListener('pointerdown',e=>{if(calmo)return;const[x,y]=cel(e);ondas.push({x,y,t:agora})});
+const olhoPiso=new IntersectionObserver(e=>{visivel=e[0].isIntersecting});olhoPiso.observe(cv);
+let ult=0;
+const laco=ms=>{if(visivel&&W&&!$('home').hidden&&ms-ult>30){ult=ms;agora=ms/1000;if(agora>prox){prox=agora+3.4;ondas.push({x:Math.random()*cols,y:Math.random()*rows*.8,t:agora})}pinta(agora)}requestAnimationFrame(laco)};
+const tamPiso=new ResizeObserver(medir);tamPiso.observe(cv);
+
+// ---- ponteiro: etiqueta que conta para o que você está apontando, e rastro de pixels
+if(mouse){
+  const dica=$('dica');let px=0,py=0,lx=0,ly=0,n=0;
+  const nome=a=>a.dataset.tip||'';
+  addEventListener('pointermove',e=>{
+    px=e.clientX;py=e.clientY;
+    const vira=px+dica.offsetWidth+40>innerWidth;
+    dica.style.transform=`translate(${vira?px-dica.offsetWidth-14:px+30}px,${Math.min(py+22,innerHeight-44)}px)`;
+    if(!calmo&&Math.hypot(px-lx,py-ly)>26){
+      lx=px;ly=py;const p=rastro[n++%rastro.length];p.style.background=n%3?'#2f55ff':'#fff';
+      p.animate([{opacity:1,transform:`translate(${px-4}px,${py+6}px)`},{opacity:0,transform:`translate(${px-4+(Math.random()*30-15)}px,${py+40}px)`}],{duration:520,easing:'steps(7)'});
+    }
+  },{passive:true});
+  const rastro=Array.from({length:16},()=>{const d=document.createElement('div');d.className='px';d.setAttribute('aria-hidden','true');document.body.append(d);return d});
+  document.addEventListener('pointerover',e=>{const a=e.target.closest?.('[data-tip]');if(a){dica.textContent=nome(a);dica.classList.add('v')}else dica.classList.remove('v')});
+  document.documentElement.addEventListener('pointerleave',()=>dica.classList.remove('v'));
+}
+
+// ---- história presa na rolagem
+const H_=[['A capital','Milhões de janelas acesas de madrugada, e uma delas é a sua. Você vive de fazer sites: de dia, de noite e no domingo.'],['As contas','O aluguel sobe todo ano. Você atrasa uma conta pra pagar a outra, e os juros fazem o resto.'],['Tudo à venda','Vai a TV, a estante, a cadeira, o monitor. Por último, o notebook, justo o que te dava trabalho.'],['Mirante do Sol','Uma rua principal, um lago e um morro. Uma cidade pequena, onde o aluguel cabe no bolso. A passagem é só de ida.'],['A casa do morro','Ponto final. No bolso, R$ 25. Atrás de você, R$ 400 de dívida. Pequena, bagunçada e com a melhor vista da cidade.'],['O recomeço','Sem computador, sem cliente e com lixo pelo chão. Junta pra um notebook usado, limpa o nome e volta a viver de código.']],im=$$('.palco img'),pt=$$('.pts i');
+let cap=-1,esc=0;
+const capitulo=n=>{
+  if(n===cap)return;cap=n;
+  im.forEach((x,i)=>{x.classList.toggle('v',i<=n);x.classList.toggle('at',i===n)});pt.forEach((x,i)=>x.classList.toggle('v',i<=n));
+  $('ht').textContent=H_[n][0];clearInterval(esc);
+  const p=$('hp'),t=H_[n][1];if(calmo){p.textContent=t;return}
+  let k=0;esc=setInterval(()=>{k+=3;p.textContent=t.slice(0,k);if(k>=t.length)clearInterval(esc)},24);
+};
+const rolar=()=>{
+  const de=document.documentElement;$('prog').style.transform=`scaleX(${scrollY/Math.max(1,de.scrollHeight-innerHeight)})`;
+  if($('home').hidden)return;
+  const r=$('historia').getBoundingClientRect(),k=(64-r.top)/(r.height-innerHeight+64);
+  capitulo(Math.max(0,Math.min(H_.length-1,Math.floor(k*H_.length))));
+};
+addEventListener('scroll',rolar,{passive:true});
+
+// ---- dois lados
+const lados=$$('.lado'),abre=l=>lados.forEach(x=>{x.classList.toggle('v',x===l);x.setAttribute('aria-expanded',x===l)});
+lados.forEach(l=>{l.onclick=l.onfocus=()=>abre(l);if(mouse)l.onpointerenter=()=>abre(l)});
+
+// ---- galeria
+const car=$('car'),fs=[...car.children];let atual=0;
+const olhoGal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){atual=fs.indexOf(e.target);fs.forEach(f=>f.classList.toggle('v',f===e.target))}}),{root:car,threshold:.7});
+fs.forEach(f=>olhoGal.observe(f));fs[0].classList.add('v');
+const vai=d=>{const f=fs[(atual+d+fs.length)%fs.length];car.scrollTo({left:f.offsetLeft-car.offsetLeft-(car.clientWidth-f.offsetWidth)/2,behavior:calmo?'auto':'smooth'})};
+$('ant').onclick=()=>vai(-1);$('prox').onclick=()=>vai(1);
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();vai(e.key==='ArrowRight'?1:-1)}});
+
+// ---- entrada das seções
+const olhoRv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');olhoRv.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.par figure,.corpo h2,.dois').forEach(x=>x.classList.add('rv'));$$('.rv').forEach(x=>olhoRv.observe(x));
+
+// ---- rotas, com troca de tela em pixels
+const mostra=()=>{
+  const h=location.hash.slice(1),post=h==='post-newcode';
+  $('post').hidden=!post;$('home').hidden=post;
+  if(post)scrollTo(0,0);else{medir();if(h&&$(h))$(h).scrollIntoView();}
+  rolar();
+};
+const tr=$('troca'),tc=tr.getContext('2d');let era=location.hash==='#post-newcode';
+const troca=fim=>{
+  tr.width=innerWidth;tr.height=innerHeight;const q=Math.max(40,innerWidth/18),nx=Math.ceil(innerWidth/q),ny=Math.ceil(innerHeight/q),o=Array.from({length:nx*ny},()=>Math.random());
+  const t0=performance.now();let feito=false;
+  const f=ms=>{const k=(ms-t0)/300;tc.clearRect(0,0,tr.width,tr.height);
+    if(k>=1&&!feito){feito=true;fim()}
+    if(k<2.1){o.forEach((v,i)=>{if(k<1?v<k:v>k-1.1){tc.fillStyle=v<.12?'#2f55ff':v<.18?'#fff':'#050d33';tc.fillRect((i%nx)*q,(i/nx|0)*q,q+1,q+1)}});requestAnimationFrame(f)}else tc.clearRect(0,0,tr.width,tr.height)};
+  requestAnimationFrame(f);
+};
+addEventListener('hashchange',()=>{const p=location.hash==='#post-newcode';if(p!==era&&!calmo)troca(mostra);else mostra();era=p});
+mostra();if(!calmo)requestAnimationFrame(laco);
+}
+</script>
+</body>
+</html>
