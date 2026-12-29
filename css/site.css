@@ -49,6 +49,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 .hero .txt{position:absolute;inset:auto 0 0;padding-block:130px 48px;background:linear-gradient(transparent,var(--black) 66%);pointer-events:none}
 .hero .txt .in{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:end;justify-content:space-between}
 .hero .txt h1{font-size:clamp(36px,4.6vw,64px);max-width:20ch}.hero .bs{pointer-events:auto}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* estúdio: os dois jogos */
 .dupla{display:flex;height:min(760px,92svh);min-height:560px}
@@ -57,7 +58,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 @media(hover:hover) and (min-width:761px){.dupla a:hover,.dupla a:focus-visible{flex-grow:2}.dupla:hover a:not(:hover){flex-grow:1}}
 .dupla a:focus-visible{outline-offset:-6px}
 .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.06;transition:scale 1.4s var(--sai)}.dupla a:hover .fundo{scale:1.12}
-.dupla .bon{position:absolute;right:-6%;bottom:0;height:82%;width:auto;max-width:none;translate:calc(var(--mx,0)*26px) calc(var(--my,0)*12px + 12px)}
+.dupla .bon{position:absolute;right:-6%;bottom:0;height:82%;width:auto;max-width:none;translate:calc(var(--mx,0)*26px) 0}
 .dupla .piso{left:50%;width:1000px;transform:translateX(-50%)}
 .dupla .t{position:absolute;inset:auto 0 0;padding:110px clamp(20px,3vw,48px) clamp(24px,3vw,44px);background:linear-gradient(transparent,#030409b8 55%,#030409e0);pointer-events:none}
 .dupla .t img{width:min(340px,70%);height:auto;margin-bottom:14px}.dupla .t h3{font-size:clamp(44px,5vw,72px);margin-bottom:10px}
@@ -75,10 +76,10 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 .capa-nc{position:relative;overflow:hidden;background:var(--navy);min-height:min(820px,calc(100svh - 120px));display:grid;align-items:end}
 .capa-nc>.fundo{scale:1;inset:-3%;width:106%;max-width:none;height:106%;translate:calc(var(--mx,0)*-20px) calc(var(--my,0)*-10px)}
 .capa-nc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#030409e0,#03040966 55%,transparent),linear-gradient(transparent 60%,var(--black))}
-.capa-nc .bon{position:absolute;z-index:1;right:max(-4%,calc(50vw - 660px));bottom:-14px;height:min(92%,740px);width:auto;max-width:none;translate:calc(var(--mx,0)*30px) calc(var(--my,0)*12px + 10px)}
+.capa-nc .bon{position:absolute;z-index:1;right:max(-4%,calc(50vw - 660px));bottom:-14px;height:min(92%,740px);width:auto;max-width:none;translate:calc(var(--mx,0)*30px) 0}
 .capa-nc .in{position:relative;z-index:2;padding-block:80px 64px}
 .capa-nc .logo-nc{width:min(500px,42vw);height:auto;margin:0 0 24px -8px}.capa-nc h1{font-size:clamp(32px,3.6vw,50px);max-width:19ch;margin-bottom:16px}.capa-nc p{max-width:44ch}
-@media(max-width:900px){.capa-nc .bon{mask-image:linear-gradient(#000 72%,transparent 98%);height:360px;top:0;bottom:auto;right:max(-24px,calc(50vw - 340px))}.capa-nc{min-height:0}.capa-nc .in{padding-top:344px}.capa-nc .logo-nc{width:min(320px,80%);margin-bottom:18px}.capa-nc::after{background:linear-gradient(transparent 18%,#030409e8 62%)}}
+@media(max-width:900px){.capa-nc{background:var(--black)}.capa-nc>.fundo{inset:0 0 auto;width:100%;height:440px;translate:0 0}.capa-nc .bon{height:400px;top:40px;bottom:auto;right:max(-40px,calc(50vw - 360px))}.capa-nc{min-height:0}.capa-nc .in{padding-top:344px}.capa-nc .logo-nc{width:min(320px,80%);margin-bottom:18px}.capa-nc::after{z-index:1;inset:0 0 auto;height:441px;background:linear-gradient(transparent 45%,var(--black) 97%)}}
 
 #puzzle{background:var(--creme);color:var(--black)}
 .jogar{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:clamp(28px,5vw,72px);align-items:center}

@@ -22,7 +22,7 @@ if(mouse&&!calmo){
   let ax=0,ay=0,x=0,y=0,anda=false;const r=document.documentElement.style;
   const passo=()=>{x+=(ax-x)*.07;y+=(ay-y)*.07;r.setProperty('--mx',x.toFixed(4));r.setProperty('--my',y.toFixed(4));
     if(Math.abs(ax-x)+Math.abs(ay-y)>.002)requestAnimationFrame(passo);else anda=false};
-  if(document.querySelector('.bon,.hero>img'))addEventListener('pointermove',e=>{ax=e.clientX/innerWidth*2-1;ay=e.clientY/innerHeight*2-1;if(!anda){anda=true;requestAnimationFrame(passo)}},{passive:true});
+  if(document.querySelector('.bon,.hero>img'))addEventListener('pointermove',e=>{ax=limita(e.clientX/innerWidth*2-1,-1,1);ay=limita(e.clientY/innerHeight*2-1,-1,1);if(!anda){anda=true;requestAnimationFrame(passo)}},{passive:true});
 }
 
 // ---- piso de pixels: o ladrilho encolhe onde o ponteiro passa e mostra o que há por trás
