@@ -1,3 +1,5 @@
 .DS_Store
 # a beta passa do limite de 100 MB por arquivo do GitHub: fica nas versões (Releases) do projeto
 /baixar/*.zip
+.wrangler
+node_modules
