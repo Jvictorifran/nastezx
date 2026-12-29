@@ -13,5 +13,6 @@ const DADOS = {
     historia: [],          // um texto por parágrafo: ['Primeiro...', 'Depois...']
   },
   contato: [               // ['Texto do botão', 'link'], por exemplo ['E-mail', 'mailto:...']
+    ['conastezx@gmail.com', 'mailto:conastezx@gmail.com'],
   ],
 };
