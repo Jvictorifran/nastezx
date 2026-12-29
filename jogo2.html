@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jogo 2 | Nastezx</title>
+<meta name="description" content="O segundo projeto da Nastezx, feito ao mesmo tempo que o NewCode.">
+<meta property="og:title" content="Jogo 2 | Nastezx"><meta property="og:description" content="O segundo projeto da Nastezx, feito ao mesmo tempo que o NewCode."><meta property="og:image" content="img/logo.png">
+<meta name="theme-color" content="#030409">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Onest:wght@400;500;700&family=Orbitron:wght@800&display=swap">
+<link rel="stylesheet" href="css/site.css?v=6">
+<script>{const h=document.documentElement;h.classList.add('js');let a=null;try{a=localStorage.getItem('anim')}catch{}if(a!=='1'&&matchMedia('(prefers-reduced-motion:reduce)').matches)h.classList.add('calmo');addEventListener('pagereveal',e=>{const v=e.viewTransition;if(v&&h.classList.contains('calmo')){v.ready.catch(()=>{});v.finished.catch(()=>{});v.skipTransition()}})}</script>
+</head>
+<body class="j2">
+<header><div class="in">
+  <a class="logo" href="index.html" aria-label="Nastezx, início"><img src="img/logo.png" width="40" height="40" alt=""><span>NASTE<i>ZX</i></span></a>
+  <nav aria-label="Principal"><a href="newcode.html">NewCode</a><a href="jogo2.html" aria-current="page"><span data-j2="nome">Jogo 2</span></a><a href="index.html#blog">Blog</a><a href="index.html#contato">Contato</a></nav>
+</div></header>
+<main>
+<section class="hero">
+  <div class="q" aria-hidden="true"></div>
+  <canvas class="piso" data-palavra="JOGO 2" role="img" aria-label="Jogo 2 escrito num piso de pixels"></canvas>
+  <div class="txt"><div class="in"><div><h1>Este é o nosso outro jogo</h1><p class="lead" data-j2="resumo">A gente está fazendo ele em paralelo com o NewCode. Passe o mouse ou toque no piso enquanto o segredo dura.</p></div></div></div>
+</section>
+<section class="fichas sec"><div class="in"><h2 class="rv">O que já dá pra saber</h2><dl>
+  <div class="rv"><dt>Situação</dt><dd>Em desenvolvimento</dd></div>
+  <div class="rv" hidden><dt>Nome</dt><dd data-j2="nome"></dd></div>
+  <div class="rv" hidden><dt>Gênero</dt><dd data-j2="genero"></dd></div>
+  <div class="rv" hidden><dt>Plataforma</dt><dd data-j2="plataforma"></dd></div>
+  <div class="rv" hidden><dt>Lançamento</dt><dd data-j2="lancamento"></dd></div>
+  <div class="rv" id="j2resto"><dt>Todo o resto</dt><dd>Nome, gênero e plataforma ainda são segredo</dd></div>
+</dl></div></section>
+<section id="j2hist" class="sec" hidden><div class="in"><h2>A história</h2><div id="j2txt"></div></div></section>
+<section class="sep sec"><div class="in"><h2 class="rv">Dois jogos, cada um no seu canto</h2><div class="rv"><p class="lead">O NewCode tem a página dele, e este vai ganhando a sua aqui. Quando tiver novidade, ela sai no blog.</p><div class="bs"><a class="btn" href="index.html#blog">Ir pro blog</a><a class="btn alt" href="newcode.html">Ver o NewCode</a></div></div></div></section>
+</main>
+<footer><div class="in"><a class="logo" href="index.html" aria-label="Nastezx, início"><img src="img/logo.png" width="40" height="40" alt=""><span>NASTE<i>ZX</i></span></a><span>© 2026 Nastezx Game Studios</span></div></footer>
+<script src="js/dados.js?v=6"></script>
+<script src="js/site.js?v=6"></script>
+</body>
+</html>
