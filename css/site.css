@@ -7,7 +7,7 @@
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px;cursor:var(--seta);scroll-behavior:smooth}
+html{scroll-padding-top:64px;cursor:var(--seta)}
 a,button{cursor:var(--mao)}
 body{margin:0;background:var(--black);color:var(--white);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1;margin:0;text-wrap:balance}
@@ -161,6 +161,4 @@ figcaption{font-size:16px;color:var(--soft);margin-top:10px}
 .largo{width:min(1040px,100%);margin-inline:auto}
 .barras{display:grid;gap:12px;margin:24px 0}.barras div{display:grid;grid-template-columns:7.2em minmax(0,1fr) 5.4em;gap:12px;align-items:center;font-size:16px}.barras i{display:block;height:22px;background:var(--lar)}.barras b{text-align:right}
 @media(max-width:600px){.par{grid-template-columns:minmax(0,1fr)}}
-
-/* movimento: o site segue o sistema (classe calmo) */
-.calmo{scroll-behavior:auto}.calmo *,.calmo *::before,.calmo *::after{animation:none!important;transition:none!important}.calmo .rv{opacity:1;translate:0 0}
+[tabindex="-1"]:focus{outline:0}

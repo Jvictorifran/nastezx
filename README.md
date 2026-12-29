@@ -20,7 +20,7 @@ Depois abra http://localhost:8000.
 - `img/`: logo, prints do jogo (`g_*.jpg`), cenas do NewCode em alta (`hist_*`, com `-m` para telas pequenas), artes do NewCode (`nc_*`) e a intro do estúdio.
 
 O topo e o rodapé se repetem em cada página: ao mudar um, mude nas quatro.
-Ao mudar o CSS ou os scripts, aumente o `?v=6` no fim dos links deles, para ninguém ver a versão antiga guardada.
+Ao mudar o CSS ou os scripts, aumente o `?v=7` no fim dos links deles, para ninguém ver a versão antiga guardada.
 
 ## Falta preencher
 
@@ -35,4 +35,4 @@ letras que ele conhece ficam na constante `L` de `js/site.js`.
 
 ## Animações
 
-O site segue a opção "reduzir movimento" do sistema: quem usa essa opção vê as páginas sem animação.
+O site anima sempre, mesmo para quem desligou os efeitos de animação no sistema.

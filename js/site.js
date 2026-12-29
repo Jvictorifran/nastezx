@@ -1,7 +1,19 @@
 {
 const $=i=>document.getElementById(i),$$=q=>[...document.querySelectorAll(q)];
-const calmo=document.documentElement.classList.contains('calmo'),mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const limita=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+// ---- rolagem suave feita aqui: a do navegador some quando a pessoa desliga as animações do sistema
+const desliza=(el,eixo,ate,fim)=>{
+  const de=el[eixo],t0=performance.now(),dur=limita(Math.abs(ate-de)*.6,350,900);let vivo=true;cancelAnimationFrame(el._d);
+  const para=()=>{vivo=false;cancelAnimationFrame(el._d);solta();if(fim)fim()},ev=['wheel','touchstart','pointerdown'],solta=()=>ev.forEach(n=>removeEventListener(n,para,true));
+  if(el._para)el._para();el._para=()=>{vivo=false;solta()};ev.forEach(n=>addEventListener(n,para,{passive:true,capture:true}));
+  const f=ms=>{if(!vivo)return;const k=limita((ms-t0)/dur,0,1);el[eixo]=de+(ate-de)*(1-(1-k)**4);if(k<1)el._d=requestAnimationFrame(f);else{el._para=null;para()}};el._d=requestAnimationFrame(f)};
+addEventListener('click',e=>{
+  const a=e.target.closest('a[href*="#"]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.pathname!==location.pathname||a.hash.length<2)return;
+  const alvo=$(a.hash.slice(1));if(!alvo)return;e.preventDefault();
+  const r=document.scrollingElement;desliza(r,'scrollTop',limita(r.scrollTop+alvo.getBoundingClientRect().top-64,0,r.scrollHeight-innerHeight));
+  if(a.hash!==location.hash)history.pushState(null,'',a.hash);alvo.tabIndex=-1;alvo.focus({preventScroll:true})});
 
 // ---- dados.js preenche o site
 const J=DADOS.jogo2,N=DADOS.newcode;
@@ -18,7 +30,7 @@ const olhoRv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.
 $$('.rv').forEach(x=>olhoRv.observe(x));
 
 // ---- profundidade: as camadas seguem o ponteiro com atraso
-if(mouse&&!calmo){
+if(mouse){
   let ax=0,ay=0,x=0,y=0,anda=false;const r=document.documentElement.style;
   const passo=()=>{x+=(ax-x)*.07;y+=(ay-y)*.07;r.setProperty('--mx',x.toFixed(4));r.setProperty('--my',y.toFixed(4));
     if(Math.abs(ax-x)+Math.abs(ay-y)>.002)requestAnimationFrame(passo);else anda=false};
@@ -59,7 +71,7 @@ const piso=cv=>{
   };
   const cel=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/s-.5,(e.clientY-r.top)/s-.5]};
   const toca=(x,y,R=Math.max(4.6,96/s))=>{for(let Y=Math.max(0,Math.ceil(y-R));Y<=y+R&&Y<rows;Y++)for(let X=Math.max(0,Math.ceil(x-R));X<=x+R&&X<cols;X++){const d=Math.hypot(X-x,Y-y);if(d<R){const i=Y*cols+X;alvo[i]=Math.max(alvo[i],1.25*(1-d/R*.75))}}};
-  if(!calmo){
+  {
     const area=cv.closest('a')||cv;
     area.addEventListener('pointermove',e=>{if(!W)return;mexeu=performance.now()/1000;const p=cel(e),q=ant||p,n=Math.ceil(Math.hypot(p[0]-q[0],p[1]-q[1])/2)||1;for(let k=1;k<=n;k++)toca(q[0]+(p[0]-q[0])*k/n,q[1]+(p[1]-q[1])*k/n);ant=p});
     area.addEventListener('pointerleave',()=>ant=null);
@@ -77,7 +89,7 @@ const piso=cv=>{
 $$('.piso').forEach(piso);
 
 // ---- número que corre até o valor
-const conta=(el,ate,de)=>{cancelAnimationFrame(el._r);const p=v=>el.textContent=Math.round(v).toLocaleString('pt-BR');el._v=ate;if(calmo)return p(ate);
+const conta=(el,ate,de)=>{cancelAnimationFrame(el._r);const p=v=>el.textContent=Math.round(v).toLocaleString('pt-BR');el._v=ate;
   const t0=performance.now(),f=ms=>{const k=Math.min(1,Math.max(0,ms-t0)/700),e=1-(1-k)**4;el._v=de+(ate-de)*e;p(el._v);if(k<1)el._r=requestAnimationFrame(f)};el._r=requestAnimationFrame(f)};
 
 // ---- puzzle das ruas: norte 0, leste 1, sul 2, oeste 3
@@ -89,7 +101,7 @@ if($('ruas')){
   const lados=t=>t.k==='I'?[t.r%4,(t.r+2)%4]:[t.r%4,(t.r+1)%4];
   const segue=()=>{const p=[];let i=0,vem=3;while(true){const t=T[i];if(t.k==='A'||p.includes(i))break;const l=lados(t);if(!l.includes(vem))break;p.push(i);const sai=l[0]===vem?l[1]:l[0];if(i===fim&&sai===1)return[p,true];if(!pode(i,sai))break;i+=viz[sai];vem=(sai+2)%4}return[p,false]};
   const mostra=()=>{const[p,ok]=segue();T.forEach((t,i)=>t.b.classList.toggle('on',p.includes(i)));if(ok&&!pronto){pronto=true;msg.textContent='O cliente chegou na loja! Mapa pronto pra entrar no site.';
-    if(!calmo){const pos=[[-.5,.5],...p.map(i=>[i%C+.5,(i/C|0)+.5]),[C+.2,2.5]],w=g.clientWidth/C,h=g.clientHeight/R;cli.animate(pos.map(([x,y])=>({transform:`translate(${x*w}px,${y*h}px)`,opacity:1})),{duration:pos.length*170,easing:'ease-in-out'})}}};
+    {const pos=[[-.5,.5],...p.map(i=>[i%C+.5,(i/C|0)+.5]),[C+.2,2.5]],w=g.clientWidth/C,h=g.clientHeight/R;cli.animate(pos.map(([x,y])=>({transform:`translate(${x*w}px,${y*h}px)`,opacity:1})),{duration:pos.length*170,easing:'ease-in-out'})}}};
   const novo=()=>{
     pronto=false;msg.textContent='Clique nas ruas para girar e leve o cliente da casa até a loja.';
     const p=caminho();T=Array.from({length:C*R},(_,i)=>{const n=p.indexOf(i);let k;
@@ -112,7 +124,7 @@ if($('ruas')){
 // ---- comparar os dois lados
 if($('lado')){
   const i=$('lado'),m=i.parentElement,co=$$('.cores h3');let a=50,x=50,anda=false;
-  const f=()=>{x+=(a-x)*(calmo?1:.16);m.style.setProperty('--x',x+'%');if(Math.abs(a-x)>.05)requestAnimationFrame(f);else anda=false};
+  const f=()=>{x+=(a-x)*.16;m.style.setProperty('--x',x+'%');if(Math.abs(a-x)>.05)requestAnimationFrame(f);else anda=false};
   const vai=v=>{a=v;co[0].style.setProperty('--z',.85+v/333);co[1].style.setProperty('--z',1.15-v/333);if(!anda){anda=true;requestAnimationFrame(f)}};
   i.oninput=()=>vai(+i.value);
   if(mouse)m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect(),v=limita((e.clientX-r.left)/r.width*100,0,100);i.value=v;vai(v)});
@@ -130,13 +142,13 @@ if($('car')){
   const car=$('car'),fs=[...car.children];let at=0;
   const olho=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){at=fs.indexOf(e.target);fs.forEach(f=>f.classList.toggle('v',f===e.target))}}),{root:car,threshold:.6});
   fs.forEach(f=>olho.observe(f));fs[0].classList.add('v');
-  const para=n=>{const f=fs[(n+fs.length)%fs.length];car.scrollTo({left:f.offsetLeft-car.offsetLeft-(car.clientWidth-f.offsetWidth)/2,behavior:calmo?'auto':'smooth'})};
+  const para=n=>{const f=fs[(n+fs.length)%fs.length];car.classList.add('pega');desliza(car,'scrollLeft',f.offsetLeft-car.offsetLeft-(car.clientWidth-f.offsetWidth)/2,()=>car.classList.remove('pega'))};
   $('ant').onclick=()=>para(at-1);$('prox').onclick=()=>para(at+1);
   car.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();para(at+d)}});
   let x0=null,s0=0,a0=0;
   car.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;x0=e.clientX;s0=car.scrollLeft;a0=at;car.classList.add('pega');car.setPointerCapture(e.pointerId)});
   car.addEventListener('pointermove',e=>{if(x0!==null)car.scrollLeft=s0-(e.clientX-x0)});
-  const solta=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;const c=car.scrollLeft+car.clientWidth/2;let n=0,m=1e9;fs.forEach((f,i)=>{const k=Math.abs(f.offsetLeft-car.offsetLeft+f.offsetWidth/2-c);if(k<m){m=k;n=i}});if(n===a0&&Math.abs(d)>60)n=limita(n-Math.sign(d),0,fs.length-1);para(n);setTimeout(()=>car.classList.remove('pega'),600)};
+  const solta=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;const c=car.scrollLeft+car.clientWidth/2;let n=0,m=1e9;fs.forEach((f,i)=>{const k=Math.abs(f.offsetLeft-car.offsetLeft+f.offsetWidth/2-c);if(k<m){m=k;n=i}});if(n===a0&&Math.abs(d)>60)n=limita(n-Math.sign(d),0,fs.length-1);para(n)};
   car.addEventListener('pointerup',solta);car.addEventListener('pointercancel',solta);
 }
 }
