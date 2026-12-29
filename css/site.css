@@ -70,6 +70,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 .im{overflow:hidden}.im img{width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--sai)}a:hover .im img,.im:hover img{scale:1.06}
 .dest h3{font-size:clamp(32px,3.8vw,50px);margin:10px 0 16px}.dest small,.meta{font-size:16px;color:var(--soft)}
 #contato{background:#fff;color:var(--black)}#contato .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 64px;align-items:end}#contato p{margin:16px 0 0}#contato .btn{--cta:var(--black);--cth:var(--blue);--cthx:#fff;--ctx:#fff}
+#contato .btn.alt{--cta:#e3e8ff;--ctx:var(--black)}
 @media(max-width:760px){.dest{grid-template-columns:minmax(0,1fr)}}
 
 /* página do NewCode */

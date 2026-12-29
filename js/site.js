@@ -23,7 +23,15 @@ if(J.resumo)$$('[data-j2=resumo]').forEach(x=>x.textContent=J.resumo);
 $$('dd[data-j2]').forEach(x=>{const v=J[x.dataset.j2];if(v){x.textContent=v;x.parentElement.hidden=false;if($('j2resto'))$('j2resto').hidden=true}});
 if($('j2hist')&&J.historia.length){$('j2hist').hidden=false;J.historia.forEach(t=>{const p=document.createElement('p');p.className='lead';p.textContent=t;$('j2txt').append(p)})}
 if(N.baixar){$$('[data-baixar]').forEach(x=>{x.href=N.baixar;x.hidden=false});$$('[data-sem]').forEach(x=>x.hidden=true)}
-if($('canais')&&DADOS.contato.length)$('canais').replaceChildren(...DADOS.contato.map(([t,u])=>{const a=document.createElement('a');a.className='btn';a.href=u;a.textContent=t;return a}));
+// no computador o e-mail abre no Gmail, porque muita gente não tem programa de e-mail; no celular abre o app
+if($('canais')&&DADOS.contato.length)$('canais').replaceChildren(...DADOS.contato.flatMap(([t,u])=>{
+  const a=document.createElement('a');a.className='btn';a.href=u;a.textContent=t;
+  if(!u.startsWith('mailto:'))return[a];
+  const end=u.slice(7).split('?')[0];
+  if(mouse){a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(end);a.target='_blank';a.rel='noopener'}
+  const b=document.createElement('button');b.type='button';b.className='btn alt';b.textContent='Copiar e-mail';b.setAttribute('aria-live','polite');
+  b.onclick=async()=>{try{await navigator.clipboard.writeText(end);b.textContent='Copiado!'}catch{b.textContent=end}setTimeout(()=>b.textContent='Copiar e-mail',2500)};
+  return[a,b]}));
 
 // ---- entrada suave das seções
 const olhoRv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');olhoRv.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
