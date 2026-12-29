@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NewCode | Nastezx</title>
+<meta name="description" content="Simulador 3D de dev freelancer. Chegue em Mirante do Sol com uma dívida, faça sites jogando e escolha o seu lado.">
+<meta property="og:title" content="NewCode | Nastezx"><meta property="og:description" content="Simulador 3D de dev freelancer. Chegue em Mirante do Sol com uma dívida, faça sites jogando e escolha o seu lado."><meta property="og:image" content="img/rua.jpg">
+<meta name="theme-color" content="#030409">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Onest:wght@400;500;700&family=Orbitron:wght@800&display=swap">
+<link rel="stylesheet" href="css/site.css?v=5">
+<script>{const h=document.documentElement;h.classList.add('js');let a=null;try{a=localStorage.getItem('anim')}catch{}if(a!=='1'&&matchMedia('(prefers-reduced-motion:reduce)').matches)h.classList.add('calmo');addEventListener('pagereveal',e=>{const v=e.viewTransition;if(v&&h.classList.contains('calmo')){v.ready.catch(()=>{});v.finished.catch(()=>{});v.skipTransition()}})}</script>
+</head>
+<body class="nc">
+<header><div class="in">
+  <a class="logo" href="index.html" aria-label="Nastezx, início"><img src="img/logo.png" width="40" height="40" alt=""><span>NASTE<i>ZX</i></span></a>
+  <nav aria-label="Principal"><a href="newcode.html" aria-current="page">NewCode</a><a href="jogo2.html"><span data-j2="nome">Jogo 2</span></a><a href="index.html#blog">Blog</a><a href="index.html#contato">Contato</a></nav>
+</div></header>
+<div class="sub"><div class="in"><a href="newcode.html" aria-label="NewCode, página do jogo"><img src="img/nc_logo.webp" width="1000" height="274" alt=""></a><nav aria-label="NewCode"><a href="newcode.html" aria-current="page">O jogo</a><a href="#galeria">Galeria</a><a href="#baixar">Baixar</a></nav></div></div>
+<main>
+<section class="capa-nc">
+  <img class="fundo" src="img/g_rua_noite.jpg" width="1280" height="720" alt="">
+  <img class="bon" src="img/nc_boneco.webp" width="1000" height="962" alt="Dev de moletom e headset, com café e notebook">
+  <div class="in"><img class="logo-nc" src="img/nc_logo.webp" width="1000" height="274" alt="NewCode">
+    <h1>De uma passagem de ônibus ao topo da sua agência</h1>
+    <p class="lead">Simulador 3D de dev freelancer, para um jogador. Beta <span data-versao>0.5.2</span> para Windows.</p>
+    <div class="bs"><a class="btn" data-baixar hidden>Baixar a beta</a><a class="btn" href="#puzzle">Jogar um puzzle agora</a></div></div>
+</section>
+<section id="puzzle" class="sec"><div class="in jogar">
+  <div class="rv"><h2>No NewCode, fazer site é jogar</h2>
+    <p>Cada bloco que o cliente pede é um puzzle. O cabeçalho é de encaixe, o login é de ligar fios e o mapa é este aqui.</p>
+    <p id="msg" aria-live="polite">Clique nas ruas para girar e leve o cliente da casa até a loja.</p>
+    <button class="btn" id="novo" type="button">Novo mapa</button></div>
+  <div class="mapa rv">
+    <div class="ruas" id="ruas"><div class="pt c"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f39a2f" d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></svg></div><div class="pt fim"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 11h16v10H4z"/><path fill="#ff5b4d" d="M3 4h18l2 7H1z"/><path fill="#1c3b2a" d="M10 14h4v7h-4z"/></svg></div><span id="cli" aria-hidden="true"></span></div>
+  </div>
+</div></section>
+<section id="lados" class="sec" style="padding-bottom:0"><div class="in cab"><h2 class="rv">De que lado você fica?</h2><p class="rv lead">Passe o mouse ou arraste. No jogo também dá pra trocar quando quiser, e cada lado guarda o próprio progresso.</p></div>
+  <div class="cores"><div class="bem"><h3>Dev do bem</h3><p>A Prof. Bia, da Escola Code, te acompanha a cada capítulo. Você estuda, faz prova, sobe de nível, abre a agência e contrata a equipe.</p></div><div class="cmp"><div><img src="img/nc_bem.jpg" width="810" height="731" loading="lazy" alt="Dev do bem, de óculos e jaqueta verde"></div><div class="b"><img src="img/nc_mal.jpg" width="920" height="830" loading="lazy" alt="Dev do mal, de óculos escuros e jaqueta roxa"></div><input id="lado" type="range" min="0" max="100" value="50" aria-label="Comparar dev do bem e dev do mal"><i></i></div><div class="mal"><h3>Dev do mal</h3><p>O Corvo te chama pro Submundo. Tem dinheiro na primeira noite, mas a suspeita sobe junto e a polícia aparece.</p></div></div>
+</section>
+<section id="nivel" class="sec"><div class="in">
+  <div class="niv"><div><h2 class="rv">Estudar muda o preço</h2><p class="lead" style="margin:16px 0 0">Arraste e veja quanto um site chega a pagar em cada nível da carreira.</p></div><div class="val"><small>R$</small><span id="nval">110</span></div></div>
+  <input id="nv" type="range" min="0" max="5" step="1" value="0" aria-label="Nível da carreira">
+  <h3 id="nn" aria-live="polite">Iniciante</h3><p id="nt">É por aqui que todo mundo começa.</p>
+</div></section>
+<section id="cidade" class="sec"><div class="in">
+  <h2 class="rv">E tem uma cidade inteira em volta</h2>
+  <div class="mos"><div class="rv g" style="--d:0"><div class="im"><img src="img/g_rua_manha.jpg" width="1280" height="720" loading="lazy" alt="Venda de porta em porta"></div><h3>Venda de porta em porta</h3><p>Cada dono tem uma barra de confiança. Primeiro eles te conhecem, depois compram.</p></div>
+  <div class="rv" style="--d:1"><div class="im"><img src="img/g_ui_visual.jpg" width="1280" height="720" loading="lazy" alt="Crie o seu dev"></div><h3>Crie o seu dev</h3><p>São 21 controles só pra acertar a cara, fora cabelo, roupa e acessórios.</p></div>
+  <div class="rv" style="--d:0"><div class="im"><img src="img/g_quadra.jpg" width="1280" height="720" loading="lazy" alt="Jogue na quadra"></div><h3>Jogue na quadra</h3><p>Desafio de arremesso com o Dudu ou 2 contra 2 até 7 pontos.</p></div>
+  <div class="rv g" style="--d:1"><div class="im"><img src="img/g_bar.jpg" width="1280" height="720" loading="lazy" alt="Relaxe no Bar do Zé"></div><h3>Relaxe no Bar do Zé</h3><p>Sente no balcão, jogue dardos e deixe a jukebox tocando.</p></div>
+  <div class="rv m" style="--d:0"><div class="im"><img src="img/g_lago.jpg" width="1280" height="720" loading="lazy" alt="Dê uma volta"></div><h3>Dê uma volta</h3><p>De skate, bicicleta, moto ou carro, da rua principal à beira do lago.</p></div>
+  <div class="rv m" style="--d:1"><div class="im"><img src="img/g_ui_mesa.jpg" width="1280" height="720" loading="lazy" alt="Use o DevOS"></div><h3>Use o DevOS</h3><p>Um sistema inteiro dentro do jogo: janelas, e-mail, navegador e vagas.</p></div></div>
+</div></section>
+<section id="galeria" class="sec"><div class="in top"><h2>Passeie por Mirante do Sol</h2><div class="set"><button class="btn" id="ant" type="button" aria-label="Imagem anterior">←</button><button class="btn" id="prox" type="button" aria-label="Próxima imagem">→</button></div></div>
+  <div class="car" id="car" tabindex="0" role="group" aria-label="Galeria de prints do jogo"><figure><img src="img/g_rua_noite.jpg" width="1280" height="720" loading="lazy" alt="Rua principal, 21h30"><figcaption>Rua principal, 21h30</figcaption></figure><figure><img src="img/g_flores.jpg" width="1280" height="720" loading="lazy" alt="Rua das Flores"><figcaption>Rua das Flores</figcaption></figure><figure><img src="img/g_bar_fora.jpg" width="1280" height="720" loading="lazy" alt="Bar do Zé à noite"><figcaption>Bar do Zé à noite</figcaption></figure><figure><img src="img/g_mirante.jpg" width="1280" height="720" loading="lazy" alt="Avenida do Mirante"><figcaption>Avenida do Mirante</figcaption></figure><figure><img src="img/hist_mirante.webp" srcset="img/hist_mirante-m.webp 1280w, img/hist_mirante.webp 2560w" sizes="(max-width:1046px) 86vw, 900px" width="2560" height="1440" loading="lazy" alt="A cidade vista de cima"><figcaption>A cidade vista de cima</figcaption></figure><figure><img src="img/g_fios.jpg" width="1280" height="720" loading="lazy" alt="Puzzle de login"><figcaption>Puzzle de login</figcaption></figure></div>
+</section>
+<section id="baixar" class="sec"><div class="in">
+  <div class="rv"><h2>Beta <span data-versao>0.5.2</span></h2><p class="lead">Para Windows. O jogo segue mudando, e as novidades saem no blog.</p><p data-sem>O link pra baixar ainda não está no site.</p><div class="bs"><a class="btn" data-baixar hidden>Baixar a beta</a><a class="btn" href="post-newcode.html">Ler o post do jogo</a></div></div>
+  <div class="rv" style="--d:1"><h3>Controles</h3><ul class="tec"><li><b>WASD</b>andar</li><li><b>Shift</b>correr</li><li><b>Espaço</b>pular</li><li><b>E</b>interagir</li><li><b>V</b>trocar a câmera</li><li><b>Tab</b>mochila</li><li><b>T</b>celular</li><li><b>C</b>tirar foto</li><li><b>H</b>escolher o lado</li></ul></div>
+</div></section>
+</main>
+<footer><div class="in"><a class="logo" href="index.html" aria-label="Nastezx, início"><img src="img/logo.png" width="40" height="40" alt=""><span>NASTE<i>ZX</i></span></a><span>© 2026 Nastezx Game Studios</span></div></footer>
+<script src="js/dados.js?v=5"></script>
+<script src="js/site.js?v=5"></script>
+</body>
+</html>
